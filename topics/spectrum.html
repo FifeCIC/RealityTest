@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spectrum Placement prototype — drag a figure onto a two-axis political map, then give the reason and a source.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f1720">
+  <title>Spectrum Placement — prototype (placeholder subjects)</title>
+  <!--
+    ── DECISION (2026-12-06, owner) ──
+    WHAT:       The project is named "Reality Test" (realitytest.uk, not yet bought).
+    WHY:        It names the method rather than claiming to own the truth.
+    INSTEAD OF: PerspectiveHub (a tagline) and FreeReality (reads as a VR product or a free tier).
+    REVERSE BY: Choosing another name before a domain is bought — see
+                EcoSystem Strategy/17-Public-Content-Stack-and-Naming-Decisions.md §5 Round 3.
+    GUARD:      none yet — no repo, folder or domain has been renamed.
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11151c;
+      --paper: #f8f6f3;
+      --panel: #ffffff;
+      --a: #0f766e;
+      --b: #b45309;
+      --action: #1d4ed8;
+      --muted: #4b5563;
+      --line: #d9d5cf;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); min-height: 100vh;
+      background: radial-gradient(circle at top left, #ece8df, var(--paper) 38%);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif; line-height: 1.55;
+    }
+    h1, h2, h3 { font-family: "Space Grotesk", "Trebuchet MS", sans-serif; line-height: 1.2; margin: 0 0 .5rem; }
+    .preview-bar { margin: 0; padding: .6rem 1rem; text-align: center; font-size: .85rem; background: #11151c; color: #f8f6f3; }
+    .preview-bar a { color: #7dd3c7; }
+    .wrap { width: min(820px, calc(100% - 2rem)); margin-inline: auto; padding: 1.4rem 0 3rem; }
+    .kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 .3rem; }
+    .lede { color: #374151; margin: .2rem 0 1.2rem; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem; }
+
+    .subject-pick { display: grid; gap: .5rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+    .subject-btn {
+      display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; cursor: pointer;
+      font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: .6rem .8rem; min-height: 56px;
+    }
+    .subject-btn:hover { border-color: var(--a); }
+    .subject-btn:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+    .subject-btn strong { display: block; font-weight: 600; }
+    .subject-btn span { display: block; color: var(--muted); font-size: .87rem; }
+    .disc {
+      flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: #e7e3da; color: #3f3a33; font-family: "Space Grotesk", sans-serif; font-weight: 700;
+    }
+
+    /* ── the compass ─────────────────────────────────────────────────── */
+    .compass-wrap { margin: 1rem 0; }
+    .compass {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 62vh;
+      margin-inline: auto; border: 1px solid var(--line); border-radius: var(--radius);
+      background:
+        linear-gradient(#f1eee8, #f1eee8),
+        linear-gradient(to right, rgba(15,118,110,.07), transparent 45%, transparent 55%, rgba(180,83,9,.07));
+      touch-action: none; overflow: hidden;
+    }
+    .compass .grid-h, .compass .grid-v { position: absolute; background: #d6d1c8; }
+    .compass .grid-h { left: 0; right: 0; top: 50%; height: 1px; }
+    .compass .grid-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .quad {
+      position: absolute; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+      color: #8a847a; padding: .4rem .55rem; pointer-events: none; max-width: 46%;
+    }
+    .q-tl { top: 0; left: 0; }
+    .q-tr { top: 0; right: 0; text-align: right; }
+    .q-bl { bottom: 0; left: 0; }
+    .q-br { bottom: 0; right: 0; text-align: right; }
+    .axis-label {
+      position: absolute; font-size: .74rem; color: #6b655c; background: rgba(248,246,243,.85);
+      padding: 0 .3rem; pointer-events: none;
+    }
+    .ax-left  { left: .35rem;  top: 50%; transform: translateY(-50%); }
+    .ax-right { right: .35rem; top: 50%; transform: translateY(-50%); }
+    .ax-top   { top: .35rem;  left: 50%; transform: translateX(-50%); }
+    .ax-bottom{ bottom: .35rem; left: 50%; transform: translateX(-50%); }
+
+    .token {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff;
+      background: #134e4a; color: #f8f6f3; display: grid; place-items: center;
+      font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,.28); cursor: grab; touch-action: none; user-select: none;
+      padding: 0;
+    }
+    .token:active { cursor: grabbing; }
+    .token:focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
+    .token.hint-pulse { animation: nudge 1.6s ease-in-out 2; }
+    @keyframes nudge {
+      0%, 100% { box-shadow: 0 8px 20px rgba(0,0,0,.28); }
+      50% { box-shadow: 0 8px 0 8px rgba(15,118,110,.18), 0 8px 20px rgba(0,0,0,.28); }
+    }
+
+    .readout { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .9rem; color: #374151; }
+    .readout b { font-family: "Space Grotesk", sans-serif; }
+    .tagpill { font-size: .8rem; padding: .15rem .5rem; border-radius: 999px; background: #eef2f1; border: 1px solid #cfe0dc; color: #134e4a; }
+
+    /* ── the reason ──────────────────────────────────────────────────── */
+    label.field { display: block; font-weight: 600; margin: .2rem 0 .3rem; }
+    .hint { color: var(--muted); font-size: .86rem; margin: .2rem 0 .6rem; }
+    textarea, input[type="url"], input[type="text"] {
+      width: 100%; font: inherit; color: inherit; background: #fff;
+      border: 1px solid var(--line); border-radius: 10px; padding: .65rem .7rem; min-height: 48px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    textarea:focus-visible, input:focus-visible { outline: 3px solid var(--action); outline-offset: 1px; }
+    .field-block { margin-bottom: 1rem; }
+    .counter-line { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); }
+    .btn {
+      font: inherit; cursor: pointer; border-radius: 12px; padding: .7rem 1rem; min-height: 48px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+    }
+    .btn:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+    .btn-primary { background: var(--a); border-color: var(--a); color: #fff; font-weight: 600; }
+    .btn[disabled] { opacity: .5; cursor: not-allowed; }
+    .toolbar { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .4rem; }
+    .link-btn { background: none; border: 0; padding: .3rem .1rem; color: var(--action); font: inherit; cursor: pointer; text-decoration: underline; }
+    .link-btn:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+
+    .gate { border-left: 4px solid var(--b); background: #fdf6ec; padding: .7rem .9rem; border-radius: 8px; font-size: .93rem; }
+    .where { border-left: 4px solid var(--a); background: #eef6f4; padding: .7rem .9rem; border-radius: 8px; font-size: .93rem; }
+    .error { color: #7c2d12; font-weight: 600; font-size: .9rem; margin: .3rem 0 0; min-height: 1.2em; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    footer.notes { margin-top: 1.6rem; font-size: .86rem; color: var(--muted); }
+    footer.notes h2 { font-size: .95rem; color: var(--ink); margin-top: 1rem; }
+    footer.notes li { margin-bottom: .3rem; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .token.hint-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="preview-bar">
+    PROTOTYPE — placeholder subjects, no real people, nothing sent anywhere.
+    <a href="../index.html#status">What is built and what is not</a>
+  </p>
+
+  <div class="wrap">
+    <p class="kicker">Mechanic prototype · PT-8 Place &amp; Explain</p>
+    <h1>Put a figure on the map, then say why</h1>
+    <p class="lede">Two axes, not one: economic left–right, and how much authority they would give the state. The reason is the part that is actually worth collecting — a placement without a reason is a vote for a label.</p>
+
+    <!-- ── Step 1: subject ──────────────────────────────────────────────── -->
+    <section id="step-pick" class="panel" aria-labelledby="pick-h">
+      <h2 id="pick-h">Who are you placing?</h2>
+      <p class="hint">Placeholder roles — no real person appears in this prototype.</p>
+      <ul class="subject-pick" id="subjectList"></ul>
+    </section>
+
+    <!-- ── Step 2: place and explain ────────────────────────────────────── -->
+    <section id="step-place" hidden aria-labelledby="place-h">
+      <div class="panel">
+        <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem">
+          <span class="disc" id="pickDisc" aria-hidden="true">AB</span>
+          <div>
+            <h2 id="place-h" style="margin:0;font-size:1.1rem"><span id="pickName">—</span></h2>
+            <p class="hint" style="margin:0" id="pickMeta">—</p>
+          </div>
+        </div>
+
+        <div class="compass-wrap">
+          <div class="compass" id="compass" role="application"
+               aria-label="Political map. Drag the figure, or focus it and use the arrow keys.">
+            <div class="grid-h" aria-hidden="true"></div>
+            <div class="grid-v" aria-hidden="true"></div>
+            <span class="quad q-tl" aria-hidden="true">Left · authority</span>
+            <span class="quad q-tr" aria-hidden="true">Right · authority</span>
+            <span class="quad q-bl" aria-hidden="true">Left · liberty</span>
+            <span class="quad q-br" aria-hidden="true">Right · liberty</span>
+            <span class="axis-label ax-left" aria-hidden="true">Economic left</span>
+            <span class="axis-label ax-right" aria-hidden="true">Economic right</span>
+            <span class="axis-label ax-top" aria-hidden="true">More state</span>
+            <span class="axis-label ax-bottom" aria-hidden="true">Less state</span>
+
+            <button class="token hint-pulse" id="token" type="button"
+                    aria-label="The figure. Drag, or use arrow keys to move.">
+              <span id="tokenInitials">AB</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="readout" aria-hidden="true">
+          <span>Economic <b id="readEcon">0</b></span>
+          <span class="tagpill" id="readEconLabel">centre</span>
+          <span>State <b id="readState">0</b></span>
+          <span class="tagpill" id="readStateLabel">centre</span>
+        </p>
+        <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+        <hr style="border:0;border-top:1px dashed var(--line);margin:1rem 0">
+
+        <div class="field-block">
+          <label class="field" for="reason">Why did you place them there?</label>
+          <p class="hint" id="reasonHint">Name something specific they said or did. “He’s just right-wing” is a label, not a reason — and it is stored as a claim, not evidence.</p>
+          <textarea id="reason" aria-describedby="reasonHint reasonCount" maxlength="600"
+                    placeholder="Because in 2023 they…"></textarea>
+          <div class="counter-line">
+            <span id="reasonCount">0 / 600</span>
+            <span>Minimum 40 characters</span>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field" for="source">Link to a source <span style="font-weight:400;color:var(--muted)">(optional, but it is what makes a reason checkable)</span></label>
+          <input id="source" type="url" inputmode="url" placeholder="https://…"
+                 aria-describedby="sourceHint">
+          <p class="hint" id="sourceHint" style="margin-top:.35rem">A working link, or a source stated in words in the reason. Without one the placement is stored as a claim.</p>
+        </div>
+
+        <p class="error" id="formError" role="alert"></p>
+
+        <div class="toolbar">
+          <button class="btn btn-primary" id="btnSubmit" type="button">Save my placement</button>
+          <button class="link-btn" id="btnBack" type="button">Choose someone else</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Step 3: saved ────────────────────────────────────────────────── -->
+    <section id="step-saved" class="panel" hidden aria-labelledby="saved-h">
+      <h2 id="saved-h" tabindex="-1">Saved — on this device only</h2>
+      <p id="savedSummary">—</p>
+      <p class="where">
+        <strong>Where everyone else put them:</strong> not enough answers yet — 0 of 30 needed.
+        Below 30, a position on a map looks like a finding and is noise.
+      </p>
+      <p class="gate">
+        A placement is an <strong>opinion</strong>, not a fact about the person. On the real site only the
+        aggregate distribution is published, always with its denominator, and a person's individual placement
+        is never attributed back to them publicly.
+      </p>
+      <div class="toolbar">
+        <button class="btn" id="btnPlaceAnother" type="button">Place someone else</button>
+        <button class="btn" id="btnDownload" type="button">Download my placements (JSON)</button>
+      </div>
+      <p class="hint" style="margin-top:.8rem">Reason recorded: <em id="savedReason">—</em></p>
+    </section>
+
+    <footer class="notes">
+      <h2>What this prototype does and does not prove</h2>
+      <ul>
+        <li>It proves the <b>interaction</b>: drag to a position on two axes, then a reason and an optional source.</li>
+        <li>Keyboard: focus the figure and use the arrow keys (hold <kbd>Shift</kbd> to move faster). Drag is the shortcut, not the only route.</li>
+        <li>Positions are stored in this browser only (<code>localStorage</code>). There is no backend, no account and no aggregate.</li>
+        <li>It does <b>not</b> prove that a crowd would agree, or that the axes are the right ones. Both are decisions, not code.</li>
+      </ul>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ⚠️ PLACEHOLDER SUBJECTS BY DESIGN — see factor-deck.html and
+  // 02-Product-Mechanics.md §11 (named public figures only, review gate).
+  var SUBJECTS = [
+    { id: 's1', name: 'Minister of State — Education', meta: 'Placeholder · held office 2019–2024', initials: 'ME' },
+    { id: 's2', name: 'Backbench MP — North constituency', meta: 'Placeholder · third term', initials: 'BM' },
+    { id: 's3', name: 'Party spokesperson — Treasury', meta: 'Placeholder · opposition front bench', initials: 'TS' },
+    { id: 's4', name: 'Business owner — media group', meta: 'Placeholder · owns three national titles', initials: 'BO' }
+  ];
+
+  var STORE_KEY = 'pp.spectrum.v1';
+  var MIN_REASON = 40;
+  var MIN_SAMPLE = 30;
+
+  var el = {
+    pickStep: document.getElementById('step-pick'),
+    placeStep: document.getElementById('step-place'),
+    savedStep: document.getElementById('step-saved'),
+    subjectList: document.getElementById('subjectList'),
+    pickDisc: document.getElementById('pickDisc'),
+    pickName: document.getElementById('pickName'),
+    pickMeta: document.getElementById('pickMeta'),
+    compass: document.getElementById('compass'),
+    token: document.getElementById('token'),
+    tokenInitials: document.getElementById('tokenInitials'),
+    readEcon: document.getElementById('readEcon'),
+    readEconLabel: document.getElementById('readEconLabel'),
+    readState: document.getElementById('readState'),
+    readStateLabel: document.getElementById('readStateLabel'),
+    reason: document.getElementById('reason'),
+    reasonCount: document.getElementById('reasonCount'),
+    source: document.getElementById('source'),
+    formError: document.getElementById('formError'),
+    live: document.getElementById('live'),
+    savedSummary: document.getElementById('savedSummary'),
+    savedReason: document.getElementById('savedReason')
+  };
+
+  // Position is stored as percentages of the box so it survives a resize.
+  // x: 0 = economic left, 100 = economic right.
+  // y: 0 = more state (authority), 100 = less state (liberty).
+  var state = { subjectId: null, x: 50, y: 50, reason: '', source: '' };
+  var saved = loadSaved();
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+  function persist() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) { /* ignore: private mode */ }
+  }
+
+  // ── Subject list ─────────────────────────────────────────────────────────
+  SUBJECTS.forEach(function (s) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'subject-btn';
+    b.innerHTML = '<span class="disc" aria-hidden="true"></span><span><strong></strong><span></span></span>';
+    b.querySelector('.disc').textContent = s.initials;
+    b.querySelector('strong').textContent = s.name;
+    b.querySelector('strong').nextElementSibling.textContent = s.meta;
+    b.addEventListener('click', function () { choose(s); });
+    li.appendChild(b);
+    el.subjectList.appendChild(li);
+  });
+
+  function choose(s) {
+    state = { subjectId: s.id, x: 50, y: 50, reason: '', source: '' };
+    el.pickDisc.textContent = s.initials;
+    el.pickName.textContent = s.name;
+    el.pickMeta.textContent = s.meta;
+    el.tokenInitials.textContent = s.initials;
+    el.token.setAttribute('aria-label', s.name + '. Drag, or use arrow keys to move.');
+    el.reason.value = '';
+    el.source.value = '';
+    el.formError.textContent = '';
+    updateReasonCount();
+    showStep('place');
+    place(50, 50);
+    el.token.classList.remove('hint-pulse');
+    // restart the pulse so the affordance is visible on each new subject
+    void el.token.offsetWidth;
+    el.token.classList.add('hint-pulse');
+    el.token.focus();
+  }
+
+  function showStep(which) {
+    el.pickStep.hidden = which !== 'pick';
+    el.placeStep.hidden = which !== 'place';
+    el.savedStep.hidden = which !== 'saved';
+  }
+
+  // ── Placement ────────────────────────────────────────────────────────────
+  function place(xPct, yPct) {
+    state.x = clamp(xPct, 3, 97);
+    state.y = clamp(yPct, 3, 97);
+    el.token.style.left = state.x + '%';
+    el.token.style.top = state.y + '%';
+
+    var econ = Math.round((state.x - 50) * 2);   // -100 … +100
+    var stat = Math.round((50 - state.y) * 2);   // +100 = more state … -100 = less state
+
+    el.readEcon.textContent = (econ > 0 ? '+' : '') + econ;
+    el.readState.textContent = (stat > 0 ? '+' : '') + stat;
+    el.readEconLabel.textContent = econLabel(econ);
+    el.readStateLabel.textContent = stateLabel(stat);
+    return { econ: econ, stat: stat };
+  }
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function econLabel(v) {
+    if (v <= -35) return 'left';
+    if (v < -10) return 'centre-left';
+    if (v <= 10) return 'centre';
+    if (v < 35) return 'centre-right';
+    return 'right';
+  }
+  function stateLabel(v) {
+    if (v >= 35) return 'more state';
+    if (v > 10) return 'leans to state';
+    if (v >= -10) return 'centre';
+    if (v > -35) return 'leans to liberty';
+    return 'less state';
+  }
+
+  // ── Drag ─────────────────────────────────────────────────────────────────
+  var dragging = false;
+  function pointToPct(e) {
+    var r = el.compass.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * 100,
+      y: ((e.clientY - r.top) / r.height) * 100
+    };
+  }
+  el.token.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    dragging = true;
+    el.token.setPointerCapture(e.pointerId);
+    el.token.classList.remove('hint-pulse');
+    e.preventDefault();
+  });
+  el.token.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var p = pointToPct(e);
+    place(p.x, p.y);
+  });
+  function stopDrag() { dragging = false; }
+  el.token.addEventListener('pointerup', stopDrag);
+  el.token.addEventListener('pointercancel', stopDrag);
+  el.token.addEventListener('lostpointercapture', stopDrag);
+
+  // Click anywhere on the map also moves the figure — a 64px drag target on a
+  // phone is fine, but tapping the destination is easier.
+  el.compass.addEventListener('pointerdown', function (e) {
+    if (e.target === el.token) return;
+    el.token.classList.remove('hint-pulse');
+    var p = pointToPct(e);
+    place(p.x, p.y);
+  });
+
+  // ── Keyboard: the drag is not the only route ─────────────────────────────
+  el.token.addEventListener('keydown', function (e) {
+    var step = e.shiftKey ? 12 : 4;
+    var moved = true;
+    if (e.key === 'ArrowLeft') { place(state.x - step, state.y); }
+    else if (e.key === 'ArrowRight') { place(state.x + step, state.y); }
+    else if (e.key === 'ArrowUp') { place(state.x, state.y - step); }
+    else if (e.key === 'ArrowDown') { place(state.x, state.y + step); }
+    else { moved = false; }
+    if (moved) {
+      e.preventDefault();
+      el.live.textContent = 'Economic ' + el.readEcon.textContent + ', ' + el.readEconLabel.textContent +
+        '; state ' + el.readState.textContent + ', ' + el.readStateLabel.textContent + '.';
+    }
+  });
+
+  // ── Reason ───────────────────────────────────────────────────────────────
+  el.reason.addEventListener('input', updateReasonCount);
+  function updateReasonCount() {
+    el.reasonCount.textContent = el.reason.value.length + ' / 600';
+  }
+
+  document.getElementById('btnSubmit').addEventListener('click', function () {
+    var reason = el.reason.value.trim();
+    var source = el.source.value.trim();
+    var problems = [];
+
+    if (reason.length < MIN_REASON) {
+      problems.push('The reason needs at least ' + MIN_REASON + ' characters — say what they actually said or did.');
+    }
+    if (source && !/^https?:\/\/\S+\.\S+/.test(source)) {
+      problems.push('That link does not look like a web address. Leave it blank if you do not have one.');
+    }
+    if (problems.length) {
+      el.formError.textContent = problems.join(' ');
+      (reason.length < MIN_REASON ? el.reason : el.source).focus();
+      return;
+    }
+    el.formError.textContent = '';
+
+    var coords = place(state.x, state.y);
+    var subject = byId(state.subjectId);
+    var record = {
+      subject: state.subjectId,
+      x: Math.round(state.x * 100) / 100,
+      y: Math.round(state.y * 100) / 100,
+      economic: coords.econ,
+      state: coords.stat,
+      reason: reason,
+      source: source || null,
+      // A reason with no source is stored as a claim, never as evidence.
+      evidenceStatus: source ? 'claim-with-source' : 'claim',
+      at: new Date().toISOString()
+    };
+    saved.push(record);
+    persist();
+
+    el.savedSummary.textContent = (subject ? subject.name : 'That figure') + ' — economic ' +
+      (coords.econ > 0 ? '+' : '') + coords.econ + ' (' + el.readEconLabel.textContent + '), state ' +
+      (coords.stat > 0 ? '+' : '') + coords.stat + ' (' + el.readStateLabel.textContent + ').';
+    el.savedReason.textContent = reason;
+    showStep('saved');
+    // The form is hidden now, so focus must be moved or it lands on <body>.
+    document.getElementById('saved-h').focus();
+    el.live.textContent = 'Placement saved on this device.';
+  });
+
+  function byId(id) {
+    for (var i = 0; i < SUBJECTS.length; i++) { if (SUBJECTS[i].id === id) return SUBJECTS[i]; }
+    return null;
+  }
+
+  document.getElementById('btnBack').addEventListener('click', function () { showStep('pick'); });
+  document.getElementById('btnPlaceAnother').addEventListener('click', function () { showStep('pick'); });
+
+  document.getElementById('btnDownload').addEventListener('click', function () {
+    var payload = { schema: 'pp.spectrum/v1', exportedAt: new Date().toISOString(), minSampleForAggregate: MIN_SAMPLE, placements: saved };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'spectrum-placements.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  });
+
+  showStep('pick');
+})();
+</script>
+</body>
+</html>

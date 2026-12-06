@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Perspectives — explore contested issues through structured comparison, source trails, and concrete actions.">
+  <meta name="description" content="Reality Test — put a claim, a figure or a post to a test. Structured comparison, visible source trails, and concrete actions.">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#0f1720">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Perspectives">
-  <meta property="og:title" content="Perspectives — Prototype Preview">
+  <meta property="og:site_name" content="Reality Test">
+  <meta property="og:title" content="Reality Test — Prototype Preview">
   <meta property="og:description" content="A UK-first platform for exploring contested topics through structured comparison, source trails, and meaningful actions.">
-  <title>Perspectives — Prototype Preview</title>
+  <title>Reality Test — Prototype Preview</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,13 +28,14 @@
 
   <nav class="site-nav" aria-label="Main navigation">
     <div class="container nav-inner">
-      <a class="brand" href="index.html">Perspectives</a>
+      <a class="brand" href="index.html">Reality Test</a>
       <button class="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#topics">Topics</a></li>
+        <li><a href="#mechanics">Mechanics</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#status">Status</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -43,6 +44,7 @@
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
       <a href="#about">About</a>
       <a href="#topics">Topics</a>
+      <a href="#mechanics">Mechanics</a>
       <a href="#method">Method</a>
       <a href="#status">Status</a>
       <a href="#contact">Contact</a>
@@ -54,7 +56,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Perspectives · Preview build</p>
+          <p class="eyebrow">Reality Test · Preview build</p>
           <h1>Two claims. One issue. Show me the evidence.</h1>
           <p class="lead">A UK-first platform for exploring contested topics through structured comparison, visible source trails, and concrete next actions.</p>
           <div class="hero-actions">
@@ -71,7 +73,7 @@
             <li>Action hub with effort labels</li>
             <li>Source tier + confidence notes</li>
           </ul>
-          <p>Two of these are working prototypes you can open today.</p>
+          <p>Several of these are working prototypes you can open today.</p>
         </aside>
       </div>
     </section>
@@ -79,7 +81,7 @@
     <section id="about" class="section reveal">
       <div class="container">
         <h2>Why this format</h2>
-        <p>Perspectives is designed to provoke thought without sacrificing trust. A visitor should see the opposing claims quickly, be able to check the quality of the evidence behind them, and leave with a concrete next step rather than an opinion they were handed.</p>
+        <p>Reality Test is designed to provoke thought without sacrificing trust. A visitor should see the opposing claims quickly, be able to check the quality of the evidence behind them, and leave with a concrete next step rather than an opinion they were handed.</p>
         <p>The unit of the site is not an article. It is a <strong>comparison</strong>: the same issue, the strongest version of each position, and a visible trail back to the source for every number used.</p>
       </div>
     </section>
@@ -105,6 +107,26 @@
           </article>
         </div>
         <p class="meta-row">Every page above is a working prototype. Figures are marked where they are unverified — see the status section.</p>
+      </div>
+    </section>
+
+    <section id="mechanics" class="section reveal">
+      <div class="container">
+        <h2>Mechanic prototypes</h2>
+        <p>Two ways of asking a visitor what they think of a public figure, without publishing a verdict on anyone. Both run entirely in your browser — there is no account and no stored result.</p>
+        <div class="cards-2">
+          <article class="card card-a">
+            <h3>Factor Deck <span class="tag tag-draft">Prototype</span></h3>
+            <p>Pick one factor — truthful, corrupt, public interest, owns up when wrong — then judge placeholders one card at a time. Swipe, tap, or arrow keys. A spent card cannot be re-answered.</p>
+            <a href="topics/factor-deck.html">Open the deck</a>
+          </article>
+          <article class="card card-b">
+            <h3>Spectrum Placement <span class="tag tag-draft">Prototype</span></h3>
+            <p>Drag a figure onto a two-axis map — economic left to right, more state to less state — then say <em>why</em>, with an optional source. The reason is the part worth collecting.</p>
+            <a href="topics/spectrum.html">Open the map</a>
+          </article>
+        </div>
+        <p class="meta-row">Both use placeholder roles, not real people. Rating a named living person is the highest-risk content on the platform and is gated behind review before any real name appears.</p>
       </div>
     </section>
 
@@ -140,6 +162,8 @@
               <li>GB News topic template — full section flow</li>
               <li><strong>Drug-death recording page — every figure verified</strong>, with a published audit trail</li>
               <li>Face Value layout prototype</li>
+              <li><strong>Factor Deck</strong> — one factor, one figure at a time, no aggregate below 30 answers</li>
+              <li><strong>Spectrum Placement</strong> — drag a figure onto a two-axis map, then give the reason</li>
             </ul>
           </article>
           <article class="card">
@@ -148,6 +172,7 @@
               <li>Verification records for the other two topic pages — their figures are still illustrations</li>
               <li>Source library and per-claim citation system across the site</li>
               <li>Contribution and correction workflow</li>
+              <li>Any stored answer — the two new mechanics keep results in the visitor's browser only</li>
               <li>Domain, brand and a permanent home</li>
             </ul>
           </article>
@@ -159,7 +184,8 @@
       <div class="container">
         <h2>Contribute to perspective quality</h2>
         <p>Submit source-backed material, challenge a weak chain, or help balance a topic. The correction route matters as much as the claim route.</p>
-        <a class="btn btn-primary" href="mailto:hello@perspectivehub.uk">Register interest</a>
+        <a class="btn btn-primary" href="mailto:queries@fifecic.scot">Register interest</a>
+        <p class="meta-row" style="margin-top:.6rem">Interim address: <a href="mailto:queries@fifecic.scot">queries@fifecic.scot</a> — a working mailbox while the Reality Test domain is arranged. No address at a domain we do not own is published again.</p>
       </div>
     </section>
 
@@ -168,9 +194,9 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <h2>Perspectives</h2>
+        <h2>Reality Test</h2>
         <p>Evidence, perspective, and action.</p>
-        <p>Contact: <a href="mailto:hello@perspectivehub.uk">hello@perspectivehub.uk</a></p>
+        <p>Contact: <a href="mailto:queries@fifecic.scot">queries@fifecic.scot</a> (interim)</p>
       </div>
       <div>
         <h3>Navigate</h3>
@@ -191,7 +217,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; 2026 Perspectives · Prototype preview hosted by Fife CIC. No figures on this site should be relied on until marked verified.</p>
+      <p>&copy; 2026 Reality Test · Prototype preview hosted by Fife CIC. No figures on this site should be relied on until marked verified.</p>
     </div>
   </footer>
 
