@@ -1,0 +1,30 @@
+PerspectiveHub / Reality Test - Gemini social image brief
+Topic: Scottish Government spending comparison: veterans and asylum/refugee support
+Prepared: 2026-12-17
+Status: prompt only; no generated image has been approved or added
+
+DELIVERABLE
+Create one landscape social-media image, 1200 x 675 pixels, as an editorial illustration to accompany the linked claim-test page. The image should make viewers curious about what the two budget figures include, rather than tell them which group deserves more.
+
+COMPOSITION
+- Bespoke, restrained Scottish public-records / archive aesthetic: paper ledger, parliamentary record details, two parallel account columns, and a visible break between a quoted claim and a verified budget line.
+- Give both sides equal visual weight. Suggest veteran support through a service-record folder or community support setting; suggest refugee integration through neutral civic-service objects such as a language class notebook or travel pass. Do not depict a person as a threat, burden, invader, or helpless stereotype.
+- Let the centre show the unresolved accounting question: separate categories, different scope, no confirmed common denominator.
+- Use a deep forest green, warm paper, muted red, and restrained brass palette. Make it legible at phone size and leave generous clear space for later designer-set headline text.
+- No flags, weapons, barbed wire, border walls, distressed faces, political-party marks, logos, charts with invented bar lengths, or invented official documents.
+
+FACTUAL SAFEGUARDS
+- Do not add £6.7m, £4.6m, £500,000, or any other number into the artwork. The claimed totals have not been independently reconciled and may not share the same scope.
+- Do not invent a quote, source, government logo, official seal, budget line, or attribution.
+- Do not imply that New Scots funding is for all migrants or for people described as "illegal migrants". The strategy concerns refugees, people seeking asylum and other forced migrants.
+- Do not visually imply that support for veterans and refugee integration compete for one fixed pot.
+- Keep image text-free; any final headline, attribution, and image-credit text will be added after source review.
+
+ACCESSIBILITY AND RIGHTS
+- Supply a short factual alt-text suggestion.
+- State that the image is AI-generated and identify the tool/model used.
+- Do not imitate a named living artist, publication, campaign, or political party's visual identity.
+- Preserve the generated original and note the generation date and final crop in the image source register before publication.
+
+PAGE FINDING
+The image accompanies the research-preview page at topics/veterans-asylum-funding.html. The page remains noindex while its two aggregate totals are unreconciled.

@@ -79,4 +79,20 @@
     slider.addEventListener('input', updateMetrics);
     updateMetrics();
   }
+
+  const scopeOptions = document.querySelectorAll('input[name="spend-scope"]');
+  const scopeFeedback = document.getElementById('scope-feedback');
+  const scopeMessages = {
+    targeted: 'For targeted grants, compare the same financial year and the same grant definition. The 2026–27 Scottish Veterans Fund is published at £500,000; a matched asylum-integration total has not been established here.',
+    devolved: 'For all devolved services, a group-level total would need a defensible method across health, housing and other services. The two quoted figures do not provide one.',
+    combined: 'For Scottish and UK-wide support, both groups need equivalent cross-government accounting. The Scottish-only parliamentary figures cannot answer that broader question.'
+  };
+
+  scopeOptions.forEach(function (option) {
+    option.addEventListener('change', function () {
+      if (scopeFeedback && scopeMessages[option.value]) {
+        scopeFeedback.textContent = scopeMessages[option.value];
+      }
+    });
+  });
 })();

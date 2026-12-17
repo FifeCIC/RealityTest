@@ -8,6 +8,7 @@ const pages = [
   'topics/gb-news.html',
   'topics/drug-deaths.html',
   'topics/face-value.html',
+  'topics/veterans-asylum-funding.html',
   'cards/index.html',
   'cards/example-household-savings/index.html',
 ];
