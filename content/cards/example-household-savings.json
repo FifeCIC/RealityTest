@@ -1,0 +1,20 @@
+{
+  "schema": "reality-test.card/v1",
+  "id": "example-household-savings",
+  "type": "claim-test",
+  "title": "The £200 household-savings example",
+  "collection": "How a claim is tested",
+  "subject": "North Example Borough Council",
+  "publicationState": "sample",
+  "isFictionalSample": true,
+  "asAt": "2026-12-17",
+  "claim": "Every household will save £200 next year.",
+  "claimSourceNote": "Invented wording for this interface example; no person, council, policy or source is real.",
+  "directFacts": "No real-world evidence has been gathered. A real test would need the published policy, its cost assumptions and the underlying household data.",
+  "widerContext": "An average saving would not prove that every household saves the same amount. A careful analysis would examine variation, eligibility, fees and the time period.",
+  "perspectiveStrengths": "If a real policy reduced a cost and households used the service in similar ways, some households might pay less.",
+  "counterCase": "Different usage, eligibility and added charges could mean some households save less or pay more. Those possibilities would need evidence too.",
+  "verdict": "Not assessed. This fictional example has no real claim or evidence to judge.",
+  "limitations": "All names, figures, wording and policy details on this page are invented. This page demonstrates a format, not a finding.",
+  "sources": []
+}

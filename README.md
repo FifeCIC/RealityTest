@@ -1,5 +1,11 @@
 # Reality Test — prototype preview
 
+**Status:** working  
+**Category:** F  
+**Created:** 2026-10-27  
+**Last updated:** 2026-12-17  
+**Owner:** FifeCIC
+
 Static prototype of the Reality Test website, hosted temporarily on GitHub Pages.
 
 **Live URL:** https://fifecic.github.io/RealityTest/
@@ -14,11 +20,13 @@ seen, shared, and iterated on from any device. It is **not** a published product
 | Path | What it is | Status |
 |---|---|---|
 | `index.html` | Landing page, build status, mechanic prototypes | Working |
-| `topics/factor-deck.html` | Judge a figure on one stated factor, one card at a time | Prototype — placeholder subjects |
+| `topics/factor-deck.html` | Judge a figure on one stated factor, one card at a time | React/Vite proof of value — placeholder subjects |
 | `topics/spectrum.html` | Place a figure on a two-axis map, then give the reason | Prototype — placeholder subjects |
 | `topics/gb-news.html` | Full topic-format demo (claims, slider, actors, chain, actions) | Format demo — scores are placeholders |
 | `topics/drug-deaths.html` | Claim-trace prototype (Scotland vs England drug-death recording) | Prototype — some figures unverified |
 | `topics/face-value.html` | Layout prototype | Prototype — placeholder figures |
+| `cards/index.html` | Browse the current card collection | Fictional sample only |
+| `cards/example-household-savings/` | Short browser carousel and full card analysis | Generated from one JSON record; fictional sample only, not a social-image export |
 
 ## Editorial rules
 
@@ -34,12 +42,34 @@ seen, shared, and iterated on from any device. It is **not** a published product
 
 ## Editing
 
-There is no build step. Edit the HTML/CSS directly and push to `main`; GitHub Pages serves the
-repository root (`build_type: legacy`).
+The Factor Deck is the first React/Vite proof of value. The other content pages remain static HTML so
+their explanatory content stays available without client-side rendering. This does not yet convert
+the whole site or change its live GitHub Pages deployment.
 
-- `assets/style.css` — shared design system
-- `assets/script.js` — mobile nav, reveal-on-scroll, stance slider
-- `.nojekyll` — tells Pages to serve files as-is (no Jekyll processing)
+```powershell
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+- `src/factor-deck/` — React components and tested deck-state transitions
+- `content/cards/` — canonical card records; only clearly labelled samples exist today
+- `src/cards/render.js` — record validation and static card-page rendering
+- `scripts/generate-card-pages.js` — regenerate the card index and permalink pages
+- `assets/cards.js` — accessible, keyboard-operable three-slide summary
+- `topics/factor-deck.css` — Factor Deck styles
+- `assets/style.css` — shared static-page design system
+- `assets/script.js` — static-page mobile nav, reveal-on-scroll, stance slider
+- `vite.config.js` — multi-page build using the `/RealityTest/` Pages base
+- `.nojekyll` and `robots.txt` — copied into the build output for Pages
+
+`npm run dev` and `npm run build` regenerate the card pages from `content/cards/`. Do not edit the
+generated files under `cards/` directly. The sample has no sources and cannot pass the verified or
+published card-state checks.
+
+GitHub Pages still serves the root from the legacy `main` branch. Do not switch it to the Actions
+build until the proof is reviewed and the complete deployment is verified.
 
 ### Moving to React
 
