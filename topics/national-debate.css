@@ -1,0 +1,223 @@
+/* National debate — Ask page (PB-14).
+   Uses the shared tokens in ../assets/style.css; no new palette. */
+
+body.topic-debate .hero h1 {
+  max-width: 22ch;
+}
+
+.debate-kicker {
+  display: inline-block;
+  margin: 0 0 .6rem;
+  color: var(--a);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.topic-debate .hero .debate-kicker {
+  color: #93c5fd;
+}
+
+.debate-deck {
+  max-width: 58ch;
+  color: #d7d9de;
+  font-size: 1.1rem;
+}
+
+.debate-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .9rem;
+  margin-top: 1.2rem;
+  color: #c9d0da;
+  font-size: .9rem;
+}
+
+.debate-meta span {
+  padding: .25rem .65rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+}
+
+/* The quoted comment */
+.quote-block {
+  margin: 1.2rem 0 1rem;
+  padding: 1.4rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--a);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 1.08rem;
+}
+
+.quote-block p { margin: 0 0 .85rem; }
+.quote-block p:last-of-type { margin-bottom: 1rem; }
+
+.quote-attr {
+  color: var(--muted);
+  font-size: .9rem;
+  font-style: normal;
+}
+
+.edit-note {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+/* Claim vote */
+.claim-card {
+  max-width: 60ch;
+  margin: 1rem 0 1.2rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.claim-label {
+  margin: 0 0 .35rem;
+  color: var(--a);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.claim-text {
+  margin: 0 0 .4rem;
+  font-size: 1.14rem;
+  font-weight: 600;
+}
+
+.claim-by {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.vote-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 1rem 0 .75rem;
+}
+
+.vote-btn {
+  min-height: 48px;
+  min-width: 7.5rem;
+  padding: .65rem 1.3rem;
+  border: 2px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vote-btn:hover { border-color: var(--a); }
+
+.vote-btn:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+.vote-btn[aria-pressed="true"] {
+  border-color: var(--a);
+  background: var(--a);
+  color: #ffffff;
+}
+
+.status-line {
+  min-height: 1.5rem;
+  margin: .2rem 0 .9rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.next-ask { margin-top: 1rem; }
+
+/* Idea inquiry */
+.inquiry-intro {
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.inquiry-list {
+  display: grid;
+  gap: .7rem;
+  max-width: 76ch;
+  margin: 1.2rem 0;
+}
+
+.inquiry-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.inquiry-item summary {
+  min-height: 48px;
+  padding: .85rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.inquiry-item summary:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.inquiry-item[open] summary { border-bottom: 1px solid var(--line); }
+
+.inquiry-item p {
+  margin: 0;
+  padding: .9rem 1rem 1rem;
+  max-width: 68ch;
+}
+
+/* Required counter-case panel — deliberately the same weight as the claim card */
+.counter-card {
+  max-width: 72ch;
+  margin: 1rem 0;
+  padding: 1.15rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.counter-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.counter-list li { margin-bottom: .7rem; }
+.counter-list li:last-child { margin-bottom: 0; }
+
+.fair-copy { max-width: 66ch; }
+
+.record-list {
+  max-width: 72ch;
+  padding-left: 1.2rem;
+}
+
+.record-list li { margin-bottom: .55rem; }
+
+@media (max-width: 600px) {
+  .vote-group { flex-direction: column; }
+  .vote-btn { width: 100%; }
+  .quote-block { padding: 1rem 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vote-btn,
+  .inquiry-item summary { transition: none; }
+}
